@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Memorias de Cálculo Estructural — NSR-10</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Memorias de Cálculo Estructural</h1>
+    <p class="subtitle">MVP · Parámetros sísmicos NSR-10 y generación de párrafos</p>
+  </header>
+
+  <main>
+    <section class="panel form-panel">
+      <h2>1. Datos del proyecto</h2>
+      <div class="grid2">
+        <label>Nombre del proyecto
+          <input id="proyecto" type="text" placeholder="Ej. Edificio Nutibara" />
+        </label>
+        <label>Ciudad / ubicación
+          <input id="ciudad" type="text" placeholder="Ej. Medellín, Antioquia" />
+        </label>
+        <label>Tipo de estructura
+          <select id="tipoEstructura"></select>
+        </label>
+        <label>N.° de niveles / pisos
+          <input id="numPisos" type="number" min="1" placeholder="Ej. 14" />
+        </label>
+        <label>Autor / responsable
+          <input id="autor" type="text" placeholder="Ej. Cesar Villegas" />
+        </label>
+        <label>Cargo / matrícula
+          <input id="cargo" type="text" placeholder="Ej. Ing. Civil - Mat. 05202-26325" />
+        </label>
+      </div>
+
+      <h2>2. Descripción del proyecto y geometría</h2>
+      <div class="grid2">
+        <label>Uso de la edificación
+          <input id="uso" type="text" placeholder="Ej. vivienda unifamiliar, oficinas" />
+        </label>
+      </div>
+      <label class="full">Descripción breve del proyecto
+        <textarea id="descripcionBreve" rows="3" placeholder="1-3 líneas de contexto del proyecto"></textarea>
+      </label>
+      <div id="camposGeometria" class="grid2"></div>
+      <button id="btnGenerarGeometria" type="button">Generar descripción y geometría</button>
+
+      <h2>3. Parámetros sísmicos NSR-10</h2>
+      <div class="grid2">
+        <label>Grupo de uso
+          <select id="grupoUso"></select>
+        </label>
+        <label>Coeficiente de importancia (I)
+          <input id="coefI" type="text" readonly />
+        </label>
+        <label>Perfil de suelo
+          <select id="perfilSuelo"></select>
+        </label>
+        <label>Método de análisis sísmico
+          <select id="metodoAnalisis">
+            <option value="dinamico">Dinámico (análisis modal espectral)</option>
+            <option value="estatico">Estático equivalente</option>
+          </select>
+        </label>
+        <label>Aa
+          <input id="aa" type="number" step="0.01" placeholder="Ej. 0.15" />
+        </label>
+        <label>Av
+          <input id="av" type="number" step="0.01" placeholder="Ej. 0.20" />
+        </label>
+        <label>Fa <span class="hint">(sugerido, editable)</span>
+          <input id="fa" type="number" step="0.01" />
+        </label>
+        <label>Fv <span class="hint">(sugerido, editable)</span>
+          <input id="fv" type="number" step="0.01" />
+        </label>
+      </div>
+      <p class="warning">⚠️ Los valores de Fa/Fv se sugieren con tablas de referencia de la NSR-10. Verifícalos contra el estudio de suelos y el reglamento vigente antes de emitir la memoria.</p>
+
+      <h2>4. Coeficiente de disipación de energía (R)</h2>
+      <div class="grid2">
+        <label>Sistema estructural
+          <select id="sistemaId"></select>
+        </label>
+        <label id="sistemaManualWrap" class="hidden">Descripción del sistema (manual)
+          <input id="sistemaLabelManual" type="text" />
+        </label>
+        <label id="r0ManualWrap" class="hidden">R₀ (manual)
+          <input id="r0Manual" type="number" step="0.01" />
+        </label>
+        <label>Irregularidad en altura (φₐ)
+          <select id="phiA"></select>
+        </label>
+        <label>Irregularidad en planta (φₚ)
+          <select id="phiP"></select>
+        </label>
+        <label>Redundancia (φᵣ)
+          <select id="phiR"></select>
+        </label>
+        <label>R calculado
+          <input id="rCalculado" type="text" readonly />
+        </label>
+      </div>
+
+      <button id="btnGenerar">Generar parámetros sísmicos y R</button>
+    </section>
+
+    <section class="panel preview-panel">
+      <h2>Vista previa de la memoria</h2>
+      <article id="preview">
+        <p class="placeholder">Completa el formulario y presiona "Generar párrafos" para ver la vista previa.</p>
+      </article>
+      <button id="btnExportar" disabled>Descargar en Word (.docx)</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
